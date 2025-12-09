@@ -1,0 +1,316 @@
+/* --- 1. Variables y Configuración Base --- */
+:root {
+    /* Tema Claro (Light Theme) */
+    --bg-body: #f8f9fa;
+    --bg-card: #ffffff;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --text-main: #1f2937;
+    --text-light: #6b7280;
+    --danger: #ef4444;
+    --edit: #f59e0b;
+    --border-color: #e5e7eb;
+    --input-bg: white;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-hover: 0 15px 25px -5px rgba(0,0,0,0.15);
+}
+
+/* Tema Oscuro (Dark Theme) */
+.dark-theme {
+    --bg-body: #1f2937;           /* Fondo muy oscuro */
+    --bg-card: #374151;           /* Tarjetas oscuras */
+    --primary: #8183f9;           /* Índigo un poco más claro para visibilidad */
+    --primary-hover: #6366f1;
+    --text-main: #f3f4f6;         /* Texto claro */
+    --text-light: #d1d5db;        /* Texto secundario claro */
+    --border-color: #4b5563;
+    --input-bg: #4b5563;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+    --shadow-hover: 0 15px 25px -5px rgba(0,0,0,0.35);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    min-height: 100vh;
+    
+    /* Centrar todo el contenido principal */
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    transition: background-color 0.3s, color 0.3s; /* Transición para el cambio de tema */
+}
+
+/* --- 2. Header y Botón de Tema --- */
+header {
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--text-main);
+    letter-spacing: -0.05rem;
+}
+
+/* Contenedor de botones en el header */
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+/* Estilo general para botones grandes (Agregar y Toggle) */
+.add-note-btn, #themeToggleBtn {
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Botón de Agregar */
+.add-note-btn {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 6px rgba(99, 102, 241, 0.3);
+}
+
+.add-note-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* Botón de cambio de tema */
+#themeToggleBtn {
+    background-color: var(--border-color);
+    color: var(--text-main);
+    font-weight: 400;
+    width: 50px; /* Tamaño fijo para el icono */
+    height: 50px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow-sm);
+}
+.dark-theme #themeToggleBtn {
+    background-color: var(--input-bg);
+}
+
+/* --- 3. Grid de Notas --- */
+#notesContainer {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px 60px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* --- 4. Tarjeta de Nota (Diseño y Animación) --- */
+.note-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    
+    /* Animación de elevación */
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.3s ease, background-color 0.3s, border-color 0.3s;
+    
+    display: flex;
+    flex-direction: column;
+}
+
+/* EFECTO HOVER: Movimiento y elevación */
+.note-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+    z-index: 10;
+}
+
+.note-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    color: var(--text-main);
+    padding-right: 20px;
+}
+
+.note-content {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin: 0;
+    white-space: pre-wrap;
+    flex-grow: 1; 
+}
+
+/* --- 5. Botones Flotantes (Editar / Eliminar) --- */
+.note-actions {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 8px;
+    opacity: 0; 
+    transform: translateY(-10px); 
+    transition: all 0.3s ease;
+}
+
+/* Aparecer al hacer hover en la tarjeta */
+.note-card:hover .note-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Estilo de los botones circulares */
+.edit-btn, .delete-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;            
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    font-size: 16px;
+    color: white;
+}
+.dark-theme .edit-btn, .dark-theme .delete-btn {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.edit-btn {
+    background-color: var(--edit);
+}
+.edit-btn:hover { background-color: #d97706; transform: scale(1.1); }
+.edit-btn::before { content: '✎'; } 
+
+.delete-btn {
+    background-color: var(--danger);
+}
+.delete-btn:hover { background-color: #dc2626; transform: scale(1.1); }
+.delete-btn::before { content: '✕'; font-weight: bold; }
+
+/* --- 6. Estado Vacío (Empty State) --- */
+.empty-state {
+    grid-column: 1 / -1; 
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center;
+    padding: 80px 20px;
+    text-align: center;
+    background: var(--bg-card);
+    border-radius: 20px;
+    border: 2px dashed var(--border-color);
+}
+
+/* --- 7. Modal / Dialog (Formulario) --- */
+dialog {
+    border: none;
+    border-radius: 20px;
+    padding: 0;
+    width: 90%;
+    max-width: 450px;
+    background: var(--bg-card);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: fadeIn 0.3s ease-out;
+}
+.dark-theme dialog {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px); 
+}
+
+/* Formulario dentro del modal */
+#noteForm {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+#dialogTitle {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+    resize: none; 
+    background: var(--input-bg);
+    color: var(--text-main);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end; 
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* Botones del formulario */
+button[type="button"] { /* Cancelar */
+    background: var(--border-color);
+    color: var(--text-main);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+button[type="button"]:hover { background: var(--text-light); }
+.dark-theme button[type="button"]:hover { background: #4b5563; }
+
+button[type="submit"] { /* Guardar */
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+button[type="submit"]:hover { background: var(--primary-hover); }
+
+/* Animación simple de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

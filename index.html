@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas rapidas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer> </script>
+</head>
+<body>
+    <header>
+        <h1>Notas rapidas</h1>
+        <div>
+            <button class="add-note-btn" onclick="openNoteDialog()"> + Agregar Nota </button>
+            <button id="themeToggleBtn" class="theme-toggle-btn"> 🌙 </button>
+
+        </div>
+
+    </header>
+    <main id="notesContainer" class="notes-grid">
+
+    </main>
+
+<!-- Aqui se crean y modifican las notas  -->
+    <dialog id="noteDialog">
+        <div class="dialog-content">
+
+            <div class="dialog-header">
+
+                <!-- Este H2 tiene un id porque cambiará dependiendo de si estamos agregando o creando una nota  -->
+            <h2 class="dialog-tittle" id="dialogTitle">Agregar Nueva Nota</h2>
+            <button class="close-btn" onclick="closeNoteDialog()">x</button>
+            </div>
+
+        <form id="noteForm">
+            <div class="form-group">
+                <label for="noteTitle" class="form-label">Titulo</label>
+                <input type="text" id="noteTitle" class="formInput" placeholder="ingresa el titulo de la nota..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="noteContent" class="form-label">Contenido</label>
+                <textarea id="noteContent" class="form-textarea" placeholder="Escribe tu nota aquí..." required></textarea>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="button" class="cancel-btn" onclick="closeNoteDialog()"> Cancelar </button>
+                <button type="submit" class="save-btn">Guardar Nota</button>
+            </div>
+        </form>
+
+        </div>
+    </dialog>
+</body>
+</html>
